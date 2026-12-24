@@ -7,7 +7,7 @@ from telegram.ext import (
 )
 from db import init_db, conn, get_user, now, add_balance, add_tx
 
-TOKEN = "9236730191:AAGLvilowmxOUa-30ZhRIqcqpm46rQvHCjc"
+TOKEN = "9236730191:AAEVlnQFs8X01sIrej47AvUeCXe0xkMl1iY"
 ADMIN_ID = 8697347468
 SUPPORT_USERNAME = "@awetfsehaye1"
 WEBAPP_URL = "https://awetfsehaye21-gif.github.io/ad-etb-bot/"
