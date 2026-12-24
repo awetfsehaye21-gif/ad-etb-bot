@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Ad ETB</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; }
+  body { background:#0b0b0f; color:#fff; padding-bottom:90px; overflow-x:hidden; }
+  .container { position:relative; z-index:1; }
+  .top { padding:22px 18px 8px; display:flex; justify-content:space-between; align-items:center; }
+  .top h1 { font-size:22px; font-weight:800; background:linear-gradient(135deg,#fbbf24,#f59e0b); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .top span { color:#555; font-size:12px; }
+  .hi { padding:0 18px 12px; color:#777; font-size:13px; }
+  .hi b { color:#fff; }
+  .hero { margin:0 16px; padding:24px; border-radius:26px; background:linear-gradient(145deg,#1f1a0f,#141414 60%); border:1px solid #332a14; box-shadow:0 12px 40px rgba(0,0,0,.6); }
+  .hero .lbl { color:#888; font-size:12px; text-transform:uppercase; letter-spacing:1px; }
+  .hero .amt { font-size:46px; font-weight:900; margin-top:8px; line-height:1; }
+  .hero .amt small { font-size:16px; color:#fbbf24; font-weight:700; margin-left:6px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:14px 16px; }
+  .stat { background:#161616; border:1px solid #262626; border-radius:18px; padding:16px; }
+  .stat .ico { font-size:22px; }
+  .stat .num { font-size:20px; font-weight:800; margin-top:6px; }
+  .stat .txt { color:#777; font-size:11px; margin-top:2px; }
+  .card { margin:0 16px 12px; padding:18px; border-radius:20px; background:linear-gradient(135deg,#181818,#121212); border:1px solid #232323; }
+  .card .t { font-weight:700; font-size:15px; }
+  .card .s { color:#777; font-size:12px; margin-top:3px; }
+  .btn { width:100%; border:none; padding:16px; border-radius:16px; font-size:15px; font-weight:800; margin-top:14px; cursor:pointer; background:linear-gradient(135deg,#fbbf24,#f59e0b); color:#000; box-shadow:0 8px 24px rgba(251,191,36,.25); }
+  .btn.blue { background:linear-gradient(135deg,#3b82f6,#2563eb); color:#fff; box-shadow:0 8px 24px rgba(59,130,246,.25); }
+  .btn.dark { background:#1c1c1c; color:#fff; border:1px solid #333; box-shadow:none; }
+  .live { display:flex; justify-content:space-between; align-items:center; padding:14px 0; border-bottom:1px solid #1e1e1e; }
+  .live:last-child { border:none; padding-bottom:0; }
+  .live .n { font-weight:700; font-size:14px; }
+  .live .d { color:#666; font-size:11px; margin-top:2px; }
+  .live .a { color:#10b981; font-weight:800; font-size:14px; }
+  .tasks { margin:0 16px; }
+  .task { display:flex; justify-content:space-between; align-items:center; background:#151515; border:1px solid #232323; border-radius:18px; padding:16px; margin-bottom:10px; }
+  .task .num { width:42px; height:42px; border-radius:14px; background:#1f1a0f; display:flex; align-items:center; justify-content:center; font-weight:800; color:#fbbf24; margin-right:12px; }
+  .task .info { flex:1; }
+  .task .tt { font-weight:700; font-size:14px; }
+  .task .tr { color:#fbbf24; font-size:12px; margin-top:2px; font-weight:600; }
+  .task .play { width:42px; height:42px; border-radius:50%; background:linear-gradient(135deg,#fbbf24,#f59e0b); color:#000; display:flex; align-items:center; justify-content:center; font-weight:900; cursor:pointer; }
+  .task .lock { width:42px; height:42px; border-radius:50%; background:#1c1c1c; color:#444; display:flex; align-items:center; justify-content:center; }
+  .title-big { text-align:center; font-size:24px; font-weight:900; margin:24px 16px 4px; }
+  .title-sub { text-align:center; color:#666; font-size:13px; margin:0 16px 20px; }
+  .rank { display:flex; align-items:center; gap:14px; background:#151515; border:1px solid #232323; border-radius:18px; padding:14px; margin:0 16px 10px; }
+  .rank .pos { width:30px; color:#777; font-weight:800; font-size:14px; }
+  .rank .av { width:42px; height:42px; border-radius:50%; background:linear-gradient(135deg,#fbbf24,#f59e0b); display:flex; align-items:center; justify-content:center; font-weight:800; color:#000; }
+  .rank .nm { flex:1; font-weight:700; font-size:14px; }
+  .rank .bal { color:#fbbf24; font-weight:800; font-size:14px; }
+  .field { margin-top:16px; }
+  .field .lb { color:#888; font-size:11px; text-transform:uppercase; letter-spacing:1px; margin-bottom:8px; display:block; }
+  .input, .select { width:100%; background:#151515; border:1px solid #2a2a2a; border-radius:14px; padding:16px; color:#fff; font-size:15px; outline:none; }
+  .refbox { background:#151515; border:1px dashed #fbbf2455; border-radius:14px; padding:14px; font-size:12px; color:#3b82f6; word-break:break-all; margin-top:8px; }
+  .nav { position:fixed; bottom:12px; left:12px; right:12px; height:68px; background:rgba(20,20,20,.95); backdrop-filter:blur(14px); border-radius:22px; border:1px solid #262626; display:flex; justify-content:space-around; align-items:center; box-shadow:0 8px 32px rgba(0,0,0,.6); z-index:100; }
+  .nv { display:flex; flex-direction:column; align-items:center; gap:3px; color:#666; font-size:10px; font-weight:600; cursor:pointer; padding:8px 14px; border-radius:14px; }
+  .nv .i { font-size:20px; }
+  .nv.active { color:#fbbf24; background:rgba(251,191,36,.12); }
+  .tab { display:none; }
+  .tab.active { display:block; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- HOME -->
+<div id="home" class="tab active">
+  <div class="top"><h1>Ad ETB</h1><span id="userName">Agent</span></div>
+  <div class="hi">Hello, <b id="hiName">Agent</b> 👋</div>
+  <div class="hero">
+    <div class="lbl">Your Balance</div>
+    <div class="amt" id="balance">0<small>ETB</small></div>
+  </div>
+  <div class="grid">
+    <div class="stat" onclick="showTab('earn', document.querySelectorAll('.nv')[1])">
+      <div class="ico">🎯</div><div class="num" id="taskCount">0</div><div class="txt">Tasks Done</div>
+    </div>
+    <div class="stat" onclick="showTab('invite', document.querySelectorAll('.nv')[3])">
+      <div class="ico">👥</div><div class="num" id="refStat">0/10</div><div class="txt">Referrals</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="t">📢 Join Telegram Channel</div>
+    <div class="s">Join @AD_ETB_BERR and earn <b style="color:#fbbf24;">100 Birr</b></div>
+    <button class="btn blue" onclick="joinChannel()">📢 Join @AD_ETB_BERR</button>
+  </div>
+  <div class="card">
+    <div class="t">🟢 Live Withdrawals</div>
+    <div class="live"><div><div class="n">Efrem Mola</div><div class="d">Withdrew without issue</div></div><div class="a">4**0 ETB</div></div>
+    <div class="live"><div><div class="n">Aster Belay</div><div class="d">Fast and easy</div></div><div class="a">2**0 ETB</div></div>
+    <div class="live"><div><div class="n">Kenea Diriba</div><div class="d">Payment confirmed</div></div><div class="a">3**0 ETB</div></div>
+  </div>
+</div>
+
+<!-- EARN -->
+<div id="earn" class="tab">
+  <div class="title-big">Earn by Watching Ads</div>
+  <div class="title-sub">Complete tasks to unlock the next one</div>
+  <div class="tasks" id="tasks"></div>
+</div>
+
+<!-- TOP -->
+<div id="top" class="tab">
+  <div class="title-big">Top Users</div>
+  <div class="title-sub">See who's leading the leaderboard</div>
+  <div class="rank"><div class="pos">#1</div><div class="av">G</div><div class="nm">ga****u</div><div class="bal">5**0 ETB</div></div>
+  <div class="rank"><div class="pos">#2</div><div class="av" style="background:linear-gradient(135deg,#c0c0c0,#888);">N</div><div class="nm">ne**r</div><div class="bal">2**0 ETB</div></div>
+  <div class="rank"><div class="pos">#3</div><div class="av" style="background:linear-gradient(135deg,#cd7f32,#8b4513);">S</div><div class="nm">si*******u</div><div class="bal">2**0 ETB</div></div>
+  <div class="rank"><div class="pos">#4</div><div class="av" style="background:linear-gradient(135deg,#fbbf24,#f59e0b);">A</div><div class="nm">ab***r</div><div class="bal">2**0 ETB</div></div>
+  <div class="rank"><div class="pos">#5</div><div class="av" style="background:linear-gradient(135deg,#fbbf24,#f59e0b);">A</div><div class="nm">a**l</div><div class="bal">2**0 ETB</div></div>
+</div>
+
+<!-- INVITE -->
+<div id="invite" class="tab">
+  <div class="title-big">Invite Friends</div>
+  <div class="title-sub">Invite your friends and earn rewards!</div>
+  <div class="card">
+    <div class="s">Total Referrals: <b style="color:#fff;"><span id="refCount">0</span>/10</b></div>
+    <div style="font-size:32px; font-weight:900; color:#fbbf24; margin-top:6px;">0 ETB</div>
+    <div class="s">Earned from invites</div>
+  </div>
+  <div class="card">
+    <div class="lb" style="color:#888; font-size:11px; letter-spacing:1px;">YOUR REFERRAL LINK</div>
+    <div class="refbox" id="refLink">https://t.me/ad_etb_bot?start=...</div>
+    <button class="btn dark" onclick="copyRef()">📋 Copy Link</button>
+  </div>
+  <div class="card">
+    <div class="t" style="color:#10b981;">✅ You earn: +100 Birr per friend</div>
+    <div class="s">Credited instantly when your friend registers.</div>
+  </div>
+  <div style="margin:0 16px;">
+    <button class="btn blue" onclick="copyRef()">✈️ Invite a Friend</button>
+  </div>
+</div>
+
+<!-- WITHDRAW -->
+<div id="withdraw" class="tab">
+  <div class="title-big">Withdraw</div>
+  <div class="title-sub">Cash out your earnings</div>
+  <div class="card">
+    <div class="s">Your Balance</div>
+    <div style="font-size:32px; font-weight:900; color:#fbbf24; margin-top:6px;" id="balance2">0 ETB</div>
+  </div>
+  <div class="card">
+    <div class="field">
+      <span class="lb">Amount</span>
+      <input class="input" type="number" id="wAmount" placeholder="0">
+      <div style="color:#888; font-size:11px; margin-top:8px;">⚠️ minimum: <b style="color:#fbbf24;">2500 ETB</b> · <b style="color:#fbbf24;">10</b> referrals required</div>
+    </div>
+    <div class="field">
+      <span class="lb">Select Bank</span>
+      <select class="select" id="wBank">
+        <option value="">Select a bank</option>
+        <option>Telebirr</option>
+        <option>MPessa</option>
+        <option>CBE</option>
+        <option>Awash Bank</option>
+        <option>Dashen Bank</option>
+        <option>Abyssinia Bank</option>
+      </select>
+    </div>
+    <div class="field">
+      <span class="lb">Account Number</span>
+      <input class="input" type="text" id="wAcc" placeholder="Enter account number">
+    </div>
+    <div class="field">
+      <span class="lb">Account Name</span>
+      <input class="input" type="text" id="wName" placeholder="Enter account holder name">
+    </div>
+    <button class="btn" onclick="submitWithdraw()">Submit Withdrawal</button>
+  </div>
+</div>
+
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <div class="nv active" onclick="showTab('home', this)"><div class="i">🏠</div>Home</div>
+  <div class="nv" onclick="showTab('earn', this)"><div class="i">🎯</div>Earn</div>
+  <div class="nv" onclick="showTab('top', this)"><div class="i">🏆</div>Top</div>
+  <div class="nv" onclick="showTab('invite', this)"><div class="i">👥</div>Invite</div>
+  <div class="nv" onclick="showTab('withdraw', this)"><div class="i">💸</div>Withdraw</div>
+</div>
+
+<script>
+const tg = window.Telegram.WebApp;
+tg.expand();
+tg.ready();
+
+let user = {
+  id: tg.initDataUnsafe?.user?.id || 0,
+  name: tg.initDataUnsafe?.user?.first_name || "User",
+  balance: 0,
+  tasksDone: 0,
+  referrals: 0
+};
+
+document.getElementById('userName').textContent = user.name;
+document.getElementById('hiName').textContent = user.name;
+
+function showTab(id, el) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.nv').forEach(n => n.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function renderTasks() {
+  const c = document.getElementById('tasks');
+  c.innerHTML = '';
+  for (let i = 1; i <= 20; i++) {
+    const locked = i > user.tasksDone + 1;
+    c.innerHTML += `
+      <div class="task">
+        <div class="num">${i}</div>
+        <div class="info">
+          <div class="tt">Ad Task ${i}</div>
+          <div class="tr">+50 Birr</div>
+        </div>
+        ${locked ? '<div class="lock">🔒</div>' : `<div class="play" onclick="watchAd(${i})">▶</div>`}
+      </div>`;
+  }
+}
+
+function watchAd(n) {
+  user.tasksDone = n;
+  user.balance += 50;
+  updateAll();
+  tg.showAlert(`✅ Ad ${n} ተመልክቷል!\n+50 ብር ተጨምሯል`);
+}
+
+function updateAll() {
+  document.getElementById('balance').innerHTML = user.balance + '<small>ETB</small>';
+  document.getElementById('balance2').innerHTML = user.balance + ' ETB';
+  document.getElementById('taskCount').textContent = user.tasksDone;
+  document.getElementById('refCount').textContent = user.referrals;
+  document.getElementById('refStat').textContent = user.referrals + '/10';
+}
+
+function joinChannel() {
+  tg.openTelegramLink('https://t.me/AD_ETB_BERR');
+}
+
+function copyRef() {
+  const link = `https://t.me/ad_etb_bot?start=${user.id}`;
+  navigator.clipboard.writeText(link);
+  tg.showAlert('✅ ሊንኩ ተቀድቷል!');
+}
+
+function submitWithdraw() {
+  const amt = parseFloat(document.getElementById('wAmount').value);
+  const bank = document.getElementById('wBank').value;
+  const acc = document.getElementById('wAcc').value;
+  const name = document.getElementById('wName').value;
+  if (user.referrals < 10) {
+    tg.showAlert(`❌ Withdrawal ለማድረግ ቢያንስ 10 ሰው መጋበዝ አለብህ።\n\n👥 የተጋበዙ: ${user.referrals}/10`);
+    return;
+  }
+  if (!amt || amt < 2500) {
+    tg.showAlert(`❌ ዝቅተኛ መጠን: 2500 ETB`);
+    return;
+  }
+  if (amt > user.balance) {
+    tg.showAlert(`❌ Balance በቂ አይደለም።\n💰 Balance: ${user.balance} ETB`);
+    return;
+  }
+  if (!bank) { tg.showAlert('❌ ባንክ ምረጥ'); return; }
+  if (!acc || !name) { tg.showAlert('❌ ሙሉ መረጃ ሙላ'); return; }
+  tg.showAlert(`✅ ጥያቄ ተልኳል!\n\n💰 ${amt} ETB\n🏦 ${bank}\n📱 ${acc}\n👤 ${name}`);
+}
+
+document.getElementById('refLink').textContent = `https://t.me/ad_etb_bot?start=${user.id}`;
+renderTasks();
+updateAll();
+</script>
+</body>
+</html>
