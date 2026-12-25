@@ -14,14 +14,12 @@
   @keyframes float { 0%,100%{transform:translate(0,0)} 50%{transform:translate(20px,-20px)} }
   .container { position:relative; z-index:1; }
 
-  /* TOP */
   .top { padding:24px 20px 8px; display:flex; justify-content:space-between; align-items:center; }
   .top h1 { font-size:24px; font-weight:900; background:linear-gradient(135deg,#fde68a,#fbbf24,#f59e0b); -webkit-background-clip:text; -webkit-text-fill-color:transparent; text-shadow:0 0 30px #fbbf2440; }
   .top span { color:#666; font-size:12px; font-weight:600; }
   .hi { padding:0 20px 14px; color:#777; font-size:13px; }
   .hi b { color:#fff; font-weight:700; }
 
-  /* 3D HERO BALANCE */
   .hero {
     margin:0 16px; padding:28px; border-radius:28px; position:relative; overflow:hidden;
     background:linear-gradient(145deg,#2a2110,#141414 55%,#0f0f0f);
@@ -35,21 +33,19 @@
   .hero .amt { font-size:52px; font-weight:900; margin-top:10px; line-height:1; position:relative; z-index:1; background:linear-gradient(180deg,#fff,#fbbf24); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
   .hero .amt small { font-size:18px; color:#fbbf24; font-weight:800; margin-left:8px; -webkit-text-fill-color:#fbbf24; }
 
-  /* 3D STAT GRID */
   .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:16px; }
   .stat {
     background:linear-gradient(145deg,#1e1e1e,#121212);
     border:1px solid #2a2a2a; border-radius:22px; padding:20px;
     box-shadow:0 12px 30px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.06);
     transition:transform .2s cubic-bezier(.34,1.56,.64,1), box-shadow .2s;
-    cursor:pointer; transform-style:preserve-3d;
+    cursor:pointer;
   }
   .stat:active { transform:translateY(4px) scale(.97); box-shadow:0 6px 16px rgba(0,0,0,.7); }
   .stat .ico { font-size:26px; filter:drop-shadow(0 4px 8px rgba(251,191,36,.4)); }
   .stat .num { font-size:24px; font-weight:900; margin-top:8px; color:#fbbf24; }
   .stat .txt { color:#777; font-size:11px; margin-top:2px; text-transform:uppercase; letter-spacing:.5px; }
 
-  /* 3D CARDS */
   .card {
     margin:0 16px 14px; padding:20px; border-radius:24px;
     background:linear-gradient(145deg,#1a1a1a,#101010);
@@ -61,7 +57,6 @@
   .card .t { font-weight:800; font-size:15px; display:flex; align-items:center; gap:8px; }
   .card .s { color:#888; font-size:12px; margin-top:4px; }
 
-  /* 3D BUTTONS */
   .btn {
     width:100%; border:none; padding:18px; border-radius:18px; font-size:15px; font-weight:900;
     margin-top:16px; cursor:pointer; position:relative; overflow:hidden;
@@ -72,8 +67,8 @@
   .btn:active { transform:translateY(3px) scale(.98); box-shadow:0 4px 12px rgba(251,191,36,.3); }
   .btn.blue { background:linear-gradient(145deg,#60a5fa,#3b82f6,#2563eb); color:#fff; box-shadow:0 10px 28px rgba(59,130,246,.4), inset 0 2px 0 rgba(255,255,255,.3), inset 0 -2px 0 rgba(0,0,0,.2); }
   .btn.dark { background:linear-gradient(145deg,#2a2a2a,#1a1a1a); color:#fff; border:1px solid #333; box-shadow:0 8px 20px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.1); }
+  .btn:disabled { opacity:.5; cursor:not-allowed; }
 
-  /* LIVE ITEMS */
   .live { display:flex; justify-content:space-between; align-items:center; padding:14px 0; border-bottom:1px solid #1e1e1e; }
   .live:last-child { border:none; padding-bottom:0; }
   .live .n { font-weight:700; font-size:14px; }
@@ -82,7 +77,6 @@
   .dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:#10b981; margin-right:6px; animation:pulse 1.5s infinite; box-shadow:0 0 12px #10b981; }
   @keyframes pulse { 0%,100%{opacity:1; transform:scale(1)} 50%{opacity:.5; transform:scale(1.2)} }
 
-  /* 3D TASKS */
   .tasks { margin:0 16px; }
   .task {
     display:flex; justify-content:space-between; align-items:center;
@@ -112,12 +106,11 @@
   }
   .task .play:active { transform:scale(.9); }
   .task .lock { width:46px; height:46px; border-radius:50%; background:#1c1c1c; color:#444; display:flex; align-items:center; justify-content:center; font-size:18px; box-shadow:inset 0 2px 6px rgba(0,0,0,.8); }
+  .task .done { width:46px; height:46px; border-radius:50%; background:#0f2a1a; color:#10b981; display:flex; align-items:center; justify-content:center; font-size:18px; border:1px solid #10b98133; }
 
-  /* TITLES */
   .title-big { text-align:center; font-size:26px; font-weight:900; margin:26px 16px 4px; background:linear-gradient(135deg,#fff,#fbbf24); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
   .title-sub { text-align:center; color:#666; font-size:13px; margin:0 16px 22px; }
 
-  /* 3D RANK */
   .rank {
     display:flex; align-items:center; gap:14px;
     background:linear-gradient(145deg,#1e1e1e,#121212);
@@ -130,7 +123,6 @@
   .rank .nm { flex:1; font-weight:800; font-size:14px; }
   .rank .bal { color:#fbbf24; font-weight:900; font-size:14px; text-shadow:0 0 10px #fbbf2450; }
 
-  /* 3D FIELDS */
   .field { margin-top:18px; }
   .field .lb { color:#888; font-size:11px; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:10px; display:block; font-weight:700; }
   .input, .select {
@@ -145,7 +137,6 @@
 
   .refbox { background:linear-gradient(145deg,#151515,#0d0d0d); border:1px dashed #fbbf2455; border-radius:16px; padding:16px; font-size:12px; color:#60a5fa; word-break:break-all; margin-top:8px; box-shadow:inset 0 2px 8px rgba(0,0,0,.7); }
 
-  /* 3D BOTTOM NAV */
   .nav {
     position:fixed; bottom:14px; left:14px; right:14px; height:72px;
     background:rgba(22,22,22,.92); backdrop-filter:blur(20px);
@@ -162,6 +153,19 @@
   .tab { display:none; animation:fadeIn .3s ease; }
   .tab.active { display:block; }
   @keyframes fadeIn { from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:translateY(0)} }
+
+  .alert-banner {
+    margin:16px; padding:16px 18px; border-radius:18px;
+    background:linear-gradient(145deg,#1a2a1a,#0f1a0f);
+    border:1px solid #10b98144;
+    box-shadow:0 10px 28px rgba(16,185,129,.2);
+    display:flex; align-items:center; gap:12px;
+    animation:slideDown .4s ease;
+  }
+  @keyframes slideDown { from{opacity:0; transform:translateY(-10px)} to{opacity:1; transform:translateY(0)} }
+  .alert-banner .ai { font-size:24px; }
+  .alert-banner .at { font-weight:800; font-size:14px; color:#10b981; }
+  .alert-banner .as { color:#888; font-size:12px; margin-top:2px; }
 </style>
 </head>
 <body>
@@ -183,6 +187,7 @@
       <div class="ico">👥</div><div class="num" id="refStat">0/10</div><div class="txt">Referrals</div>
     </div>
   </div>
+  <div id="alertBox"></div>
   <div class="card">
     <div class="t">📢 Join Telegram Channel</div>
     <div class="s">Join @AD_ETB_BERR and earn <b style="color:#fbbf24;">100 Birr</b></div>
@@ -199,7 +204,7 @@
 <!-- EARN -->
 <div id="earn" class="tab">
   <div class="title-big">Earn by Watching Ads</div>
-  <div class="title-sub">Complete tasks to unlock the next one</div>
+  <div class="title-sub">Watch ads and earn 25 Birr each</div>
   <div class="tasks" id="tasks"></div>
 </div>
 
@@ -291,21 +296,51 @@ const tg = window.Telegram.WebApp;
 tg.expand();
 tg.ready();
 
+const REWARD = 25;          // በአንድ Ad ብር
+const COOLDOWN_MS = 5 * 3600 * 1000;  // 5 ሰዓት
+const ALERT_MS = 2 * 3600 * 1000;     // 2 ሰዓት
+
 let user = {
   id: tg.initDataUnsafe?.user?.id || 0,
   name: tg.initDataUnsafe?.user?.first_name || "User",
   balance: 0,
   tasksDone: 0,
-  referrals: 0
+  referrals: 0,
+  nextTaskTime: 0
 };
 
+// LocalStorage ከመጫን
+function loadUser() {
+  try {
+    const saved = localStorage.getItem("ad_etb_user_" + user.id);
+    if (saved) {
+      const d = JSON.parse(saved);
+      user.balance = d.balance || 0;
+      user.tasksDone = d.tasksDone || 0;
+      user.referrals = d.referrals || 0;
+      user.nextTaskTime = d.nextTaskTime || 0;
+    }
+  } catch(e) {}
+}
+function saveUser() {
+  try {
+    localStorage.setItem("ad_etb_user_" + user.id, JSON.stringify({
+      balance: user.balance,
+      tasksDone: user.tasksDone,
+      referrals: user.referrals,
+      nextTaskTime: user.nextTaskTime
+    }));
+  } catch(e) {}
+}
+
+loadUser();
 document.getElementById('userName').textContent = user.name;
 document.getElementById('hiName').textContent = user.name;
 
 // Adsgram init
 let AdController = null;
 try {
-  AdController = window.Adsgram.init({ blockId: "bot-67675" });
+  AdController = window.Adsgram.init({ blockId: "67675" });
 } catch(e) {
   console.log("Adsgram init error:", e);
 }
@@ -318,19 +353,47 @@ function showTab(id, el) {
   window.scrollTo({top:0, behavior:'smooth'});
 }
 
+function timeLeft() {
+  const now = Date.now();
+  if (user.nextTaskTime > now) return user.nextTaskTime - now;
+  return 0;
+}
+
+function fmtTime(ms) {
+  const s = Math.floor(ms / 1000);
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  return `${h}ሰ ${m}ደ`;
+}
+
 function renderTasks() {
   const c = document.getElementById('tasks');
   c.innerHTML = '';
+  const left = timeLeft();
+  const canPlay = left === 0;
+
   for (let i = 1; i <= 20; i++) {
-    const locked = i > user.tasksDone + 1;
+    let rightHtml = '';
+    if (i <= user.tasksDone) {
+      rightHtml = '<div class="done">✓</div>';
+    } else if (i === user.tasksDone + 1) {
+      if (canPlay) {
+        rightHtml = `<div class="play" onclick="watchAd(${i})">▶</div>`;
+      } else {
+        rightHtml = `<div class="lock" title="ቆይተው">⏳</div>`;
+      }
+    } else {
+      rightHtml = '<div class="lock">🔒</div>';
+    }
+
     c.innerHTML += `
       <div class="task">
         <div class="num">${i}</div>
         <div class="info">
           <div class="tt">Ad Task ${i}</div>
-          <div class="tr">+50 Birr</div>
+          <div class="tr">+${REWARD} Birr${(!canPlay && i === user.tasksDone + 1) ? ' · ' + fmtTime(left) : ''}</div>
         </div>
-        ${locked ? '<div class="lock">🔒</div>' : `<div class="play" onclick="watchAd(${i})">▶</div>`}
+        ${rightHtml}
       </div>`;
   }
 }
@@ -342,12 +405,17 @@ async function watchAd(n) {
   }
   try {
     await AdController.show();
+    // ✅ Ad ተመልክቷል — ከዚህ በኋላ ብቻ ብር ይጨመራል
     user.tasksDone = n;
-    user.balance += 50;
+    user.balance += REWARD;
+    user.nextTaskTime = Date.now() + COOLDOWN_MS;
+    saveUser();
     updateAll();
-    tg.showAlert(`✅ Ad ${n} ተመልክቷል!\n+50 ብር ተጨምሯል`);
+    renderTasks();
+    tg.showAlert(`✅ Ad ${n} ተመልክቷል!\n+${REWARD} ብር ተጨምሯል\n\n⏰ ቀጣዩ ተግባር ከ5 ሰዓት በኋላ።`);
   } catch (e) {
-    tg.showAlert("❌ ማስታወቂያ አልተገኘም።\nእባክህ ቆይተው እንደገና ሞክር።");
+    // ❌ Ad አልተመለከተም — ብር አይጨመርም
+    tg.showAlert("❌ ማስታወቂያ አልተመለከተም።\n💰 ብር አልተጨመረም።");
   }
 }
 
@@ -391,9 +459,29 @@ function submitWithdraw() {
   tg.showAlert(`✅ ጥያቄ ተልኳል!\n\n💰 ${amt} ETB\n🏦 ${bank}\n📱 ${acc}\n👤 ${name}`);
 }
 
+// Alert — በየ 2 ሰዓቱ (አዲስ Ad ሲዘጋጅ)
+let lastAlert = 0;
+function checkAlert() {
+  const now = Date.now();
+  if (user.nextTaskTime > 0 && now >= user.nextTaskTime && now - lastAlert > ALERT_MS) {
+    lastAlert = now;
+    const box = document.getElementById('alertBox');
+    box.innerHTML = `
+      <div class="alert-banner">
+        <div class="ai">🎬</div>
+        <div>
+          <div class="at">አዲስ Ad ተገንቷል!</div>
+          <div class="as">እዩና ${REWARD} ብር ስሩ → Earn</div>
+        </div>
+      </div>`;
+    setTimeout(() => { box.innerHTML = ''; }, 10000);
+  }
+}
+
 document.getElementById('refLink').textContent = `https://t.me/ad_etb_bot?start=${user.id}`;
 renderTasks();
 updateAll();
+setInterval(() => { renderTasks(); checkAlert(); }, 30000);
 </script>
 </body>
 </html>
